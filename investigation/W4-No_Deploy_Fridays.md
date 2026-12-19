@@ -2,7 +2,7 @@
 
 ## Executive Summary
 
-This review assessed func-intern-notify, a new Azure Function App deployed by an intern into a lab resource group in the Mad Hat Labs training tenant, before its promotion to production. Using Reader access, I compared it against an existing healthy production service in the shared resource group. The review found four issues: a publicly readable storage container, unrestricted inbound access, no managed identity, and a region mismatch. The app should not be promoted until these are fixed, starting with the public container, where deployment notes could be read by anyone with the file's URL.
+This review assessed a new Azure Function App deployed by an intern into a lab resource group in the Mad Hat Labs training tenant, before its promotion to production. Using Reader access, I compared it against an existing healthy production service in the shared resource group. The review found four issues: a publicly readable storage container, unrestricted inbound access, no managed identity and a region mismatch. The most critical finding was the public container, where deployment notes could be read by anyone with the file's URL. The app should not be promoted until these findings are addressed.
 
 ## THE PRIORITY CALL
 
@@ -56,6 +56,7 @@ The application had no managed identity attached, which means it authenticates t
 On the other hand, opening the identity blade of the healthy service in production resource group, I observed a user assigned managed identity.
 
 ![fig. 5](/evidence/w4_5_baselineID.png)
+<p align="center"><em>Fig. 5: Production baseline with a user-assigned managed identity</em></p>
 
 A stored secret is a less secure way to authenticate than a managed identity. With a managed identity, Azure handles the credential, so there is no secret in the app's configuration to be stolen. If a stored credential is stolen, it can be used to access the storage account.
 
@@ -88,7 +89,7 @@ In func-intern-notify, under **Settings > Networking**, inbound access was enabl
 <p align="center"><em>Fig. 10: func-intern-notify inbound access settings</em></p>
 
 ![fig.11](/evidence/w4_11.png)
-<p align="center"><em>Fig. 10: func-intern-notify inbound access settings</em></p>
+<p align="center"><em>Fig. 11: func-intern-notify inbound access settings</em></p>
 
 On the other hand, same location for the healthy production baseline had a deny rule and unmatched traffic was denied. This rule locks down the whole front door. 
 This closes off inbound access to the service completely.
