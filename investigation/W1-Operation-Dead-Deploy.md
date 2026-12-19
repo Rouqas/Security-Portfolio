@@ -36,12 +36,12 @@ A naming policy existed on the subscription and was active, yet the resource got
 
 ![policy_parameter](/evidence/w1_policy_in_audit.png)
 
-## What surprised me
-Navigating the live azure environment and understanding its different components, including subscriptions, resource groups, resource, deployments, tags and policies took some time. However, this process helped me understand hierarcy, infrastructure and how resources are organised in the environment. I was surprised by how much information could be gathered from relatively simple checks. By examining resource tags, deployment history and policy configurations, I was able to reconstruct key details of the deployment and identify a possible reason for the naming violation. Initially, I assumed that there was no naming policy. However, after exploring the Policies section, I discovered that a naming policy was already in place. What surprised me most was that the resource group had been flagged as non-compliant, yet its creation had not been prevented. 
-
 ## Findings and recommendations
 
 This non-compliant resource was the result of a legitimate deployment created without following compliant naming conventions, because the naming policy effect was not set to block the request if it was non-compliant. I recommend reviewing whether the Audit effect was intentional. If it requires strict enforcement of naming standards, the policy should be evaluated and tested before changing its effect to Deny.
+
+## What surprised me
+Navigating the live azure environment and understanding its different components, including subscriptions, resource groups, resource, deployments, tags and policies took some time. However, this process helped me understand hierarcy, infrastructure and how resources are organised in the environment. I was surprised by how much information could be gathered from relatively simple checks. By examining resource tags, deployment history and policy configurations, I was able to reconstruct key details of the deployment and identify a possible reason for the naming violation. Initially, I assumed that there was no naming policy. However, after exploring the Policies section, I discovered that a naming policy was already in place. What surprised me most was that the resource group had been flagged as non-compliant, yet its creation had not been prevented. 
 
 ## What I learned
 - I would follow microsoft's or, the company's naming convention while naming any resources. It helps to identify and give context about the resource before opening, this simple practice will make work efficient for everyone.
