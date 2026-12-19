@@ -1,10 +1,10 @@
-# Security Portfolio: Newton
+# Security Portfolio
 
 Documented cloud security investigations, built in a live Azure tenant
 (Mad Hat Labs, a multi-user training environment).
 
 **Target role**: SOC Analyst / Security Analyst  |
-**Location**:  London,Uk / Remote  |
+**Location**:  London, Uk / Remote  |
 **Contact**: [Email](nath089newton@gmail.com) · [LinkedIn](https://www.linkedin.com/in/newton-nath-977671180/)
 
 ## Investigations
