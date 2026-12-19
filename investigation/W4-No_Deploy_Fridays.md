@@ -84,14 +84,20 @@ The other containers in the same storage account were Private.
 ### F4: The Door (Unrestricted Inbound Access)
 In func-intern-notify, under **Settings > Networking**, inbound access was enabled with no access restrictions. The only entry was set to "Action: Allow" and "Source: Any", and the "Unmatched rule action" was set to Allow.
 
-!![fig.10](/evidence/w4_10.png)
+![fig.10](/evidence/w4_10.png)
+<p align="center"><em>Fig. 10: func-intern-notify inbound access settings</em></p>
+
+![fig.11](/evidence/w4_11.png)
 <p align="center"><em>Fig. 10: func-intern-notify inbound access settings</em></p>
 
 On the other hand, same location for the healthy production baseline had a deny rule and unmatched traffic was denied. This rule locks down the whole front door. 
 This closes off inbound access to the service completely.
 
-![fig.11](/evidence/w4_11.png)
-<p align="center"><em>Fig. 11: Production baseline inbound access settings</em></p>
+![fig.12](/evidence/w4_12.png)
+<p align="center"><em>Fig. 12: Production baseline inbound access settings</em></p>
+
+![fig.13](/evidence/w4_13.png)
+<p align="center"><em>Fig. 13: Production baseline inbound access settings</em></p>
 
 func-intern-notify runs scheduled jobs, so it never needs to answer an inbound request. Allowing traffic from any source exposes the app unnecessarily and increases its attack surface. Although no unauthorised activity was found in this review, there is no reason for this access to exist.
 
