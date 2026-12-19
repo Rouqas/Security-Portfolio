@@ -4,18 +4,18 @@
 
 This review assessed a new Azure Function App deployed by an intern into a lab resource group in the Mad Hat Labs training tenant, before its promotion to production. Using Reader access, I compared it against an existing healthy production service in the shared resource group. The review found four issues: a publicly readable storage container, unrestricted inbound access, no managed identity and a region mismatch. The most critical finding was the public container, where deployment notes could be read by anyone with the file's URL. The app should not be promoted until these findings are addressed.
 
-## THE PRIORITY CALL
+## THE Priority Call
 
 **Close the public container immediately**. Its data is on the public internet and can be read now by anyone who finds the URL, with no account or sign-in.
 
-## CONTEXT AND SCOPE
+## Context and Scope
 
  A new service deployed by an intern on a late Friday into a lab resource group. This review was carried out before promoting it to production. 
-- **Environment:** the live, multi-user Mad Hat Labs Azure training tenant
+- **Environment:** live, multi-user Mad Hat Labs Azure training tenant
 - **Access level:** Reader
 - **In scope:** the Function App func-intern-notify and its storage account
 
-## METHOD
+## Method
 
 There was no written standard or checklist for this review. Instead, I compared the new deployment against an existing healthy production service in the shared resource group, using that service's configuration as the baseline.
 
@@ -27,6 +27,7 @@ The comparison covered four review areas:
 4. Inbound access restrictions
 
 **Limitation:** with no written standard, the review relied on the production baseline being correctly configured.
+
 ## Findings
 
 ### F1: The Where (Deployment Region)
